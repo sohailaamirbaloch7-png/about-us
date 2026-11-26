@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us - Bellevile Dental</title>
+
+  <!-- Fonts + Bootstrap (internet chahiye) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- ===================== CSS ===================== -->
+  <style>
+    /* ---------- THEME: yahan se colors change karein ---------- */
+    :root {
+      --ink: #0c2a47;        /* dark navy (text, footer) */
+      --blue: #1565c0;       /* main brand blue */
+      --blue-dark: #0d47a1;
+      --mint: #2bb8a8;       /* chhota accent colour */
+      --sky: #eaf3fc;        /* light section background */
+      --line: #d5e4f5;       /* borders */
+      --muted: #4c6580;      /* paragraph text */
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Figtree', system-ui, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    p { color: var(--muted); max-width: 62ch; }
+
+    section { padding: 88px 0; }
+    .bg-sky { background: var(--sky); }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .section-sub { margin: 0 auto 48px; text-align: center; }
+
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+
+    /* ---------- Buttons ---------- */
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 12px;
+      padding: 13px 28px;
+      font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .btn-blue:hover { background: var(--blue-dark); color: #fff; transform: translateY(-2px); }
+
+    .btn-line {
+      border: 2px solid var(--line);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 26px;
+      font-weight: 600;
+      background: #fff;
+    }
+    .btn-line:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 80px 0 100px;
+      background:
+        radial-gradient(circle at 90% 10%, #d8ebfb 0, transparent 45%),
+        #fff;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--blue);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      margin-bottom: 20px;
+    }
+    .hero p.lead-text { font-size: 1.1rem; margin-bottom: 30px; }
+
+    .hero-img-wrap { position: relative; }
+    .hero-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 200px 200px 24px 24px;   /* arch shape */
+      box-shadow: 0 24px 60px rgba(12, 42, 71, .18);
+    }
+    .hero-badge {
+      position: absolute;
+      left: -18px;
+      bottom: 36px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 0 12px 30px rgba(12, 42, 71, .15);
+    }
+    .hero-badge strong { display: block; font-size: 1.4rem; color: var(--blue); line-height: 1.1; }
+    .hero-badge span { font-size: .85rem; color: var(--muted); }
+
+    /* ---------- Stats strip ---------- */
+    .stats { padding: 0; margin-top: -48px; position: relative; z-index: 2; }
+    .stats-bar {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 20px;
+      padding: 34px 20px;
+    }
+    .stats-bar h2 { color: #fff; font-size: 2.2rem; margin-bottom: 2px; }
+    .stats-bar p { color: #a9c3de; margin: 0 auto; font-size: .95rem; }
+    .stats-bar .col-6 + .col-6 { border-left: 1px solid rgba(255,255,255,.12); }
+    @media (max-width: 767px) {
+      .stats-bar .col-6:nth-child(3) { border-left: 0; }
+    }
+
+    /* ---------- Story ---------- */
+    .about-img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 24px 24px 24px 120px;
+    }
+
+    /* ---------- Values (cards nahi, simple columns) ---------- */
+    .value { padding: 10px 28px; text-align: center; }
+    .value + .value { border-left: 1px solid var(--line); }
+    @media (max-width: 767px) {
+      .value + .value { border-left: 0; border-top: 1px solid var(--line); padding-top: 32px; margin-top: 24px; }
+    }
+    .value .icon {
+      width: 64px; height: 64px;
+      margin: 0 auto 16px;
+      display: grid; place-items: center;
+      font-size: 28px;
+      background: #fff;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+    }
+    .value h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .value p { margin: 0 auto; }
+
+    /* ---------- Service + Team cards ---------- */
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      height: 100%;
+      background: #fff;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .card:hover { box-shadow: 0 14px 34px rgba(21, 101, 192, .16); transform: translateY(-4px); }
+    .card-body { padding: 22px; }
+    .card-title { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 6px; }
+    .card-text { color: var(--muted); margin: 0; font-size: .96rem; }
+
+    .service-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #cfe3f8, #eaf3fc);
+    }
+
+    .team-img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      background: linear-gradient(135deg, #cfe3f8, #eaf3fc);
+    }
+    .role {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: .82rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- Why choose us ---------- */
+    .why-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+    }
+    .why-item .tick {
+      flex: none;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: #fff;
+      display: grid; place-items: center;
+      font-size: 14px;
+    }
+
+    /* ---------- Gallery ---------- */
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: transform .4s;
+    }
+    .gallery .tile { overflow: hidden; border-radius: 20px; height: 100%; }
+    .gallery .tile:hover img { transform: scale(1.05); }
+    .gallery .tall { min-height: 500px; }
+    @media (max-width: 767px) { .gallery .tall { min-height: 280px; } }
+
+    /* ---------- CTA + Footer ---------- */
+    .cta {
+      background: var(--blue);
+      color: #fff;
+      text-align: center;
+      padding: 72px 0;
+    }
+    .cta h2 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+    .cta p { color: #d6e7fa; margin: 12px auto 26px; }
+    .cta .btn-white {
+      background: #fff; color: var(--blue); font-weight: 700;
+      border-radius: 12px; padding: 13px 30px;
+    }
+    .cta .btn-white:hover { background: var(--sky); color: var(--blue-dark); }
+
+    footer {
+      background: var(--ink);
+      color: #a9c3de;
+      padding: 26px 0;
+      text-align: center;
+      font-size: .93rem;
+    }
+    footer a { color: #fff; text-decoration: none; }
+
+    /* ---------- Back to top ---------- */
+    #topBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: none;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 20px;
+      box-shadow: 0 8px 20px rgba(12, 42, 71, .25);
+    }
+
+    @media (max-width: 991px) {
+      section { padding: 64px 0; }
+      .hero { padding: 48px 0 80px; }
+      .hero-img { height: 380px; }
+      .hero-badge { left: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== HERO (navbar hata diya) ===================== -->
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="brand">🦷 Bellevile Dental</div>
+          <h1>Gentle dental care for your whole family</h1>
+          <p class="lead-text">
+            For over 15 years, Bellevile Dental has helped families smile with confidence.
+            Modern equipment, caring dentists and a clinic where you feel at ease.
+          </p>
+          <a href="#team" class="btn btn-blue me-2 mb-2">Meet our dentists</a>
+          <a href="#services" class="btn btn-line mb-2">See our services</a>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-img-wrap">
+            <!-- IMAGE 1: Hero. dental.png na mile to clinic3.png khud lag jayegi -->
+            <img class="hero-img" src="./images/dental.png"
+                 onerror="this.onerror=null;this.src='./images/clinic3.png';"
+                 alt="Bellevile Dental clinic">
+            <div class="hero-badge">
+              <strong>4.9★</strong>
+              <span>Rated by 12,000+ patients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ===================== STATS ===================== -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-bar">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-md-3">
+            <h2><span class="counter" data-target="15">0</span>+</h2>
+            <p>Years of experience</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2><span class="counter" data-target="12000">0</span>+</h2>
+            <p>Happy patients</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2><span class="counter" data-target="8">0</span></h2>
+            <p>Expert dentists</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2>4.9★</h2>
+            <p>Average rating</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== OUR STORY ===================== -->
+  <section>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-6">
+          <!-- IMAGE 2: Our story -->
+          <img src="./images/story.png" alt="Our story" class="about-img">
+        </div>
+        <div class="col-md-6">
+          <h2 class="section-title">Our story</h2>
+          <p>
+            Bellevile Dental opened with one chair and one simple goal: make dental visits
+            something people no longer fear. Today we are a full-service clinic trusted by
+            thousands of families.
+          </p>
+          <p>
+            We explain every step, show you your options and never rush. Your comfort and
+            long-term oral health always come first.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== MISSION / VISION / VALUES ===================== -->
+  <section class="bg-sky">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">What we stand for</h2>
+      <div class="row">
+        <div class="col-md-4 value">
+          <div class="icon">🎯</div>
+          <h3>Our mission</h3>
+          <p>To deliver painless, affordable and honest dental care to every patient.</p>
+        </div>
+        <div class="col-md-4 value">
+          <div class="icon">👁️</div>
+          <h3>Our vision</h3>
+          <p>A community where healthy smiles are normal and dental fear is a thing of the past.</p>
+        </div>
+        <div class="col-md-4 value">
+          <div class="icon">💙</div>
+          <h3>Our values</h3>
+          <p>Compassion, honesty, hygiene and continuous learning guide everything we do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title text-center">Our services</h2>
+      <p class="section-sub">Everything your family needs, under one roof.</p>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 3: General checkup -->
+            <img class="service-img" src="./images/checkup.png" alt="General checkup">
+            <div class="card-body">
+              <h3 class="card-title">General checkups</h3>
+              <p class="card-text">Exams, cleaning and X-rays to catch problems early.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 4: Teeth whitening -->
+            <img class="service-img" src="./images/whitening.png" alt="Teeth whitening">
+            <div class="card-body">
+              <h3 class="card-title">Teeth whitening</h3>
+              <p class="card-text">Safe, professional whitening for a brighter smile.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 5: Braces -->
+            <img class="service-img" src="./images/brace.png" alt="Braces and aligners">
+            <div class="card-body">
+              <h3 class="card-title">Braces &amp; aligners</h3>
+              <p class="card-text">Straighter teeth for kids, teens and adults.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 6: Implants (implants.png abhi folder mein nahi hai) -->
+            <img class="service-img" src="./images/implants.png" alt="Dental implants">
+            <div class="card-body">
+              <h3 class="card-title">Implants &amp; crowns</h3>
+              <p class="card-text">Natural-looking replacements that last for years.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== TEAM ===================== -->
+  <section id="team" class="bg-sky">
+    <div class="container">
+      <h2 class="section-title text-center">Meet our dentists</h2>
+      <p class="section-sub">Experienced, friendly and always happy to explain.</p>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 7 -->
+            <img class="team-img" src="./images/ayesha.png" alt="Dr. Ayesha Khan">
+            <div class="card-body">
+              <h3 class="card-title">Dr. Ayesha Khan</h3>
+              <span class="role">Lead dentist</span>
+              <p class="card-text">15 years in family and cosmetic dentistry.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 8 -->
+            <img class="team-img" src="./images/omar.png" alt="Dr. Omar Siddiqui">
+            <div class="card-body">
+              <h3 class="card-title">Dr. Omar Siddiqui</h3>
+              <span class="role">Orthodontist</span>
+              <p class="card-text">Specialist in braces and clear aligners.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 9 -->
+            <img class="team-img" src="./images/sana.png" alt="Dr. Sana Malik">
+            <div class="card-body">
+              <h3 class="card-title">Dr. Sana Malik</h3>
+              <span class="role">Implant surgeon</span>
+              <p class="card-text">Focused on implants and restorative care.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card">
+            <!-- IMAGE 10 -->
+            <img class="team-img" src="./images/bilal.png" alt="Dr. Bilal Ahmed" style="object-position:center 35%;">
+            <div class="card-body">
+              <h3 class="card-title">Dr. Bilal Ahmed</h3>
+              <span class="role">Pediatric dentist</span>
+              <p class="card-text">Makes every child's first visit fun.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== WHY CHOOSE US ===================== -->
+  <section>
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Why choose Bellevile Dental</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-5 me-lg-4">
+          <div class="why-item"><span class="tick">✓</span> Modern digital X-rays</div>
+          <div class="why-item"><span class="tick">✓</span> Strict hygiene standards</div>
+          <div class="why-item"><span class="tick">✓</span> Clear and fair pricing</div>
+        </div>
+        <div class="col-lg-5 ms-lg-4">
+          <div class="why-item"><span class="tick">✓</span> Evening and weekend hours</div>
+          <div class="why-item"><span class="tick">✓</span> Child-friendly rooms</div>
+          <div class="why-item"><span class="tick">✓</span> Same-day emergency care</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== GALLERY (3 images) ===================== -->
+  <section class="bg-sky">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Inside our clinic</h2>
+      <div class="row g-3 gallery">
+        <div class="col-md-6">
+          <!-- IMAGE 11 (bari tile) -->
+          <div class="tile tall"><img class="tall" src="./images/clinic3.png" alt="Reception"></div>
+        </div>
+        <div class="col-md-6">
+          <div class="row g-3">
+            <div class="col-12"><!-- IMAGE 12 --><div class="tile"><img src="./images/clicic1.png" alt="Treatment room"></div></div>
+            <div class="col-12"><!-- IMAGE 13 --><div class="tile"><img src="./images/clinic2.png" alt="Clinic restroom"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ 
+
+
+  
+
+  <!-- Back to top button -->
+  <button id="topBtn" title="Go to top" aria-label="Go to top">↑</button>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // 1) Numbers 0 se count hote hain, jab stats screen par aayein
+    var counters = document.querySelectorAll(".counter");
+
+    function runCounter(counter) {
+      var target = Number(counter.getAttribute("data-target"));
+      var current = 0;
+      var step = target / 100;
+
+      var timer = setInterval(function () {
+        current = current + step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        counter.textContent = Math.floor(current).toLocaleString();
+      }, 20);
+    }
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(function (c) { observer.observe(c); });
+    } else {
+      counters.forEach(runCounter);
+    }
+
+    // 2) Back to top button
+    var topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", function () {
+      topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+</body>
+</html>
